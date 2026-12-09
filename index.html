@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPI CONFIG VN — Tinh Chỉnh Độ Nhạy &amp; Kéo Tâm iOS Free Fire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Orbitron"', 'sans-serif'],
+            tech: ['"Chakra Petch"', 'sans-serif']
+          },
+          colors: {
+            void: '#050507',
+            carbon: '#0c0d12',
+            panel: '#12141e',
+            neonRed: '#ff1e38',
+            fireOrange: '#ff6a00',
+            vipGold: '#ffb800',
+            cyberCyan: '#00f0ff'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-void: #050507;
+      --bg-carbon: #0c0d12;
+      --bg-panel: #12141e;
+      --red-neon: #ff1e38;
+      --orange-fire: #ff6a00;
+      --gold-vip: #ffb800;
+      --cyan-tech: #00f0ff;
+      --text-main: #f5f7fc;
+      --text-muted: #98a2b8;
+      --clip-card: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      --clip-btn: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      --clip-badge: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 30, 56, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(255, 106, 0, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(0, 240, 255, 0.06), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, auto, 36px 36px, 36px 36px;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-chakra {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    .cyber-card {
+      background: linear-gradient(155deg, rgba(18, 20, 30, 0.95), rgba(10, 11, 17, 0.98));
+      border: 1px solid rgba(255, 30, 56, 0.36);
+      clip-path: var(--clip-card);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(255, 30, 56, 0.06);
+    }
+
+    .cyber-card-cyan {
+      background: linear-gradient(155deg, rgba(13, 21, 31, 0.96), rgba(8, 10, 16, 0.98));
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      clip-path: var(--clip-card);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), inset 0 0 24px rgba(0, 240, 255, 0.06);
+    }
+
+    .cyber-card-gold {
+      background: linear-gradient(155deg, rgba(36, 22, 12, 0.96), rgba(12, 10, 15, 0.98));
+      border: 1px solid rgba(255, 184, 0, 0.72);
+      clip-path: var(--clip-card);
+      box-shadow: 0 16px 42px rgba(255, 184, 0, 0.16);
+    }
+
+    .cyber-card-popular {
+      background: linear-gradient(155deg, rgba(28, 17, 16, 0.96), rgba(11, 11, 17, 0.98));
+      border: 1px solid rgba(255, 106, 0, 0.72);
+      clip-path: var(--clip-card);
+      box-shadow: 0 16px 40px rgba(255, 106, 0, 0.18);
+    }
+
+    .clip-btn {
+      clip-path: var(--clip-btn);
+      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .clip-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .clip-btn:active {
+      transform: translateY(0);
+    }
+
+    .clip-badge {
+      clip-path: var(--clip-badge);
+    }
+
+    .glitch-title {
+      position: relative;
+      display: inline-block;
+      text-shadow: 0 0 24px rgba(255, 30, 56, 0.55);
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .glitch-title::before {
+      color: var(--cyan-tech);
+      clip-path: inset(0 0 64% 0);
+      transform: translate(-2px, -1px);
+      animation: glitchTop 3.1s infinite linear alternate-reverse;
+    }
+
+    .glitch-title::after {
+      color: var(--red-neon);
+      clip-path: inset(60% 0 0 0);
+      transform: translate(2px, 1px);
+      animation: glitchBot 2.6s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0%, 92%, 100% { transform: translate(0, 0); }
+      94% { transform: translate(-3px, -1px); }
+      96% { transform: translate(2px, 1px); }
+      98% { transform: translate(-1px, 0); }
+    }
+
+    @keyframes glitchBot {
+      0%, 90%, 100% { transform: translate(0, 0); }
+      93% { transform: translate(3px, 1px); }
+      95% { transform: translate(-2px, -1px); }
+      97% { transform: translate(1px, 0); }
+    }
+
+    .meter-track {
+      height: 7px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-neon), var(--orange-fire), var(--gold-vip));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .meter-fill-cyan {
+      background: linear-gradient(90deg, var(--cyan-tech), #3b82f6);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 3, 6, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 150;
+      max-width: 360px;
+      background: #10131d;
+      color: #f5f7fc;
+      border-left: 4px solid var(--cyan-tech);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#050507] text-[#f5f7fc]">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#08090e]/90 backdrop-blur-md border-b border-[#ff1e38]/35">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 flex-wrap">
+      <a href="#" class="flex flex-col gap-0.5 no-underline group">
+        <div class="font-orbitron font-black text-lg sm:text-xl tracking-wider text-white flex items-center gap-2">
+          <span>DPI CONFIG</span>
+          <span class="text-[#ff1e38] drop-shadow-[0_0_12px_rgba(255,30,56,0.7)]">VN</span>
+          <span class="clip-badge text-[10px] font-bold px-2 py-0.5 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40">iOS</span>
+        </div>
+        <span class="font-chakra text-xs font-bold tracking-wider uppercase text-[#ff6a00]">
+          Make by: Thanh Hải K14 Dpi Config
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <a href="#sensi-rieng" class="font-chakra text-xs sm:text-sm font-bold uppercase tracking-wide text-[#d4dceb] hover:text-[#00f0ff] px-2.5 py-1.5 transition">
+          Độ Nhạy 1 Máy
+        </a>
+        <a href="#file-free" class="font-chakra text-xs sm:text-sm font-bold uppercase tracking-wide text-[#d4dceb] hover:text-[#ff6a00] px-2.5 py-1.5 transition">
+          File Free iOS
+        </a>
+        <a href="#bang-gia" class="font-chakra text-xs sm:text-sm font-bold uppercase tracking-wide text-[#d4dceb] hover:text-[#ff1e38] px-2.5 py-1.5 transition">
+          Bảng Giá 7 Gói
+        </a>
+        <a href="#huong-dan" class="font-chakra text-xs sm:text-sm font-bold uppercase tracking-wide text-[#d4dceb] hover:text-[#ffb800] px-2.5 py-1.5 transition">
+          3 Bước
+        </a>
+
+        <span id="adminActiveBadge" class="hidden clip-badge font-orbitron text-[11px] font-extrabold tracking-wider px-3 py-1.5 bg-gradient-to-r from-[#00f0ff] to-[#38bdf8] text-[#051318] shadow-[0_0_16px_rgba(0,240,255,0.45)]">
+          CHẾ ĐỘ ADMIN ĐANG BẬT
+        </span>
+
+        <button
+          id="openAdminBtn"
+          type="button"
+          onclick="openAdminModal()"
+          class="clip-btn font-chakra text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-2 bg-[#161926] text-white border border-[#ff1e38]/60 cursor-pointer"
+        >
+          ADMIN
+        </button>
+
+        <button
+          id="logoutAdminBtn"
+          type="button"
+          onclick="logoutAdmin()"
+          class="hidden clip-btn font-chakra text-xs font-bold uppercase tracking-wider px-3 py-2 bg-white/10 text-gray-200 border border-white/20 cursor-pointer"
+        >
+          Thoát Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- HERO SECTION -->
+    <section class="cyber-card p-6 sm:p-9 space-y-6">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2 clip-badge bg-[#ffb800]/15 border border-[#ffb800]/45 px-3 py-1 text-[11px] font-orbitron font-bold tracking-widest uppercase text-[#ffb800]">
+          FREE FIRE ESPORTS // CHUYÊN iOS (IPHONE &amp; IPAD)
+        </div>
+
+        <h1 class="font-orbitron font-black text-3xl sm:text-5xl leading-tight uppercase glitch-title" data-text="DPI CONFIG VN">
+          <span class="bg-gradient-to-r from-[#ff1e38] via-[#ff6a00] to-[#ffb800] bg-clip-text text-transparent">
+            DPI CONFIG VN
+          </span>
+        </h1>
+
+        <div class="font-chakra text-base sm:text-lg font-bold tracking-wide text-[#00f0ff]">
+          Make by: Thanh Hải K14 Dpi Config
+        </div>
+
+        <p class="text-sm sm:text-base text-[#98a2b8] max-w-3xl leading-relaxed">
+          Tinh chỉnh độ nhạy Free Fire thang <strong class="text-white">0–200</strong>, tối ưu kích thước nút bắn (<strong class="text-white">%</strong>) và kỹ thuật kéo tâm mượt mà dành riêng cho <strong class="text-white">iOS</strong> (iPhone &amp; iPad). Hỗ trợ trực tiếp qua SĐT/Zalo <strong class="text-[#ffb800] font-orbitron">0972701320</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="#sensi-rieng" class="clip-btn font-chakra text-sm font-bold uppercase tracking-wider px-5 py-3 bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white shadow-[0_8px_24px_rgba(255,30,56,0.35)]">
+          Chỉnh Độ Nhạy 1 Dòng Máy iOS
+        </a>
+        <a href="#bang-gia" class="clip-btn font-chakra text-sm font-bold uppercase tracking-wider px-5 py-3 bg-white/5 hover:bg-white/10 text-white border border-[#00f0ff]/45">
+          Xem 7 Gói iOS (50K – 1M)
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
+        <div class="bg-[#08090e]/85 border border-white/10 p-4 clip-btn">
+          <div class="font-orbitron text-lg sm:text-xl font-black text-[#ff1e38]">0 – 200</div>
+          <div class="text-xs text-[#98a2b8] mt-1">Độ nhạy Free Fire chuẩn iOS</div>
+        </div>
+        <div class="bg-[#08090e]/85 border border-white/10 p-4 clip-btn">
+          <div class="font-orbitron text-lg sm:text-xl font-black text-[#ff6a00]">6 .MOBILECONFIG</div>
+          <div class="text-xs text-[#98a2b8] mt-1">Hồ sơ iOS tải &amp; xem thử trực tiếp</div>
+        </div>
+        <div class="bg-[#08090e]/85 border border-white/10 p-4 clip-btn">
+          <div class="font-orbitron text-lg sm:text-xl font-black text-[#ffb800]">6 GÓI 100K–1M</div>
+          <div class="text-xs text-[#98a2b8] mt-1">100K • 200K • 300K • 400K • 500K • 1M</div>
+        </div>
+        <div class="bg-[#08090e]/85 border border-white/10 p-4 clip-btn">
+          <div class="font-orbitron text-lg sm:text-xl font-black text-[#ff6a00]">3 FILE FREE</div>
+          <div class="text-xs text-[#98a2b8] mt-1">Hồ sơ .txt iOS tải &amp; xem trước trực tiếp</div>
+        </div>
+        <div class="bg-[#08090e]/85 border border-white/10 p-4 clip-btn">
+          <div class="font-orbitron text-lg sm:text-xl font-black text-[#ffb800]">7 GÓI 50K–1M</div>
+          <div class="text-xs text-[#98a2b8] mt-1">50K • 100K • 200K • 300K • 400K • 500K • 1M</div>
+        </div>
+        <div class="bg-[#08090e]/85 border border-white/10 p-4 clip-btn">
+          <div class="font-orbitron text-base sm:text-lg font-black text-[#00f0ff]" id="heroPhoneDisplay">0972701320</div>
+          <div class="text-xs text-[#98a2b8] mt-1">SĐT / Zalo nhận bill &amp; hỗ trợ</div>
+        </div>
+      </div>
+
+      <!-- WEBSITE ADDRESS / DOMAIN PREVIEW & COPY BAR -->
+      <div class="bg-[#07090f]/95 border border-[#00f0ff]/35 p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-orbitron text-[11px] font-extrabold tracking-widest uppercase text-[#00f0ff]">
+            Địa Chỉ Trang Web / Domain Preview
+          </span>
+          <span id="websiteUrlStatusBadge" class="text-[11px] font-semibold text-[#98a2b8]">
+            Sẵn sàng chia sẻ liên kết iOS
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="websiteAddressInput"
+            type="text"
+            value="https://dpiconfigvn-thanhhaik14.vercel.app"
+            oninput="handleWebsiteAddressInput()"
+            placeholder="https://dpiconfigvn-thanhhaik14.vercel.app"
+            aria-label="Địa chỉ trang web"
+            class="flex-1 bg-[#05060b] border border-white/15 focus:border-[#00f0ff] px-3.5 py-2 text-xs sm:text-sm font-mono text-[#00f0ff] outline-none"
+          />
+          <button
+            type="button"
+            onclick="applyDefaultWebsiteAddress()"
+            class="clip-btn font-chakra text-xs font-bold uppercase tracking-wider px-3.5 py-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 cursor-pointer shrink-0"
+          >
+            Mặc Định
+          </button>
+          <button
+            type="button"
+            onclick="copyWebsiteAddress()"
+            class="clip-btn font-chakra text-xs font-bold uppercase tracking-wider px-4 py-2 bg-gradient-to-r from-[#00f0ff] to-[#38bdf8] text-[#051318] cursor-pointer shrink-0"
+          >
+            Copy Link Web
+          </button>
+        </div>
+
+        <div class="text-xs text-[#98a2b8] flex flex-wrap items-center gap-1.5">
+          <span>URL hiện tại:</span>
+          <code id="websiteLiveUrlText" class="text-[#ffb800] break-all">https://dpiconfigvn-thanhhaik14.vercel.app</code>
+        </div>
+        <p class="text-[11px] sm:text-xs text-[#98a2b8] leading-relaxed">
+          Lưu ý tránh lỗi <code class="text-[#ff7b8b]">404 DEPLOYMENT_NOT_FOUND</code>: hãy deploy đúng file <code class="text-[#00f0ff]">index.html</code> ở thư mục gốc (root) của dự án trên Vercel/host trước khi mở địa chỉ trang web.
+        </p>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD (HIDDEN BY DEFAULT UNTIL ADMIN LOGS IN) -->
+    <section id="adminDashboardSection" class="hidden space-y-5">
+      <div class="cyber-card-cyan p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <div class="font-orbitron text-xs font-bold tracking-widest uppercase text-[#00f0ff]">Admin Control Panel</div>
+            <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold uppercase text-white mt-0.5">
+              Quản Lý File iOS, Mã QR &amp; Cấu Hình
+            </h2>
+          </div>
+          <div class="font-chakra text-sm font-bold text-[#00f0ff]">
+            Đã chọn: <span id="adminSelectedCount">0</span> / <span id="adminTotalFilesCount">0</span> file
+          </div>
+        </div>
+
+        <!-- Bulk Selection & Delete Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-[#07090f]/90 border border-white/10 p-3.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white cursor-pointer select-none">
+              <input id="selectAllFilesCheckbox" type="checkbox" onchange="toggleSelectAllFiles(this.checked)" class="w-4 h-4 accent-[#00f0ff] cursor-pointer" />
+              <span>Chọn tất cả</span>
+            </label>
+            <button type="button" onclick="selectAllFiles()" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-2 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/45 cursor-pointer">
+              Chọn Tất Cả
+            </button>
+            <button type="button" onclick="deselectAllFiles()" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-2 bg-white/10 text-gray-200 border border-white/15 cursor-pointer">
+              Bỏ Chọn
+            </button>
+          </div>
+
+          <button type="button" onclick="requestDeleteSelectedFiles()" class="clip-btn font-chakra text-xs font-bold uppercase px-3.5 py-2 bg-[#ff1e38]/20 text-[#ff7b8b] border border-[#ff1e38]/55 cursor-pointer">
+            Xóa File Đã Chọn
+          </button>
+        </div>
+
+        <!-- Inline Confirmation Bar -->
+        <div id="adminConfirmBar" class="hidden flex-wrap items-center justify-between gap-3 bg-[#ff1e38]/15 border border-[#ff1e38]/60 p-3.5 text-sm">
+          <span id="adminConfirmText" class="font-medium text-white">Xác nhận thao tác xóa?</span>
+          <div class="flex items-center gap-2">
+            <button id="adminConfirmYesBtn" type="button" class="clip-btn font-chakra text-xs font-bold uppercase px-3.5 py-1.5 bg-[#ff1e38] text-white cursor-pointer">
+              Xác Nhận Xóa
+            </button>
+            <button type="button" onclick="cancelAdminConfirm()" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-1.5 bg-white/10 text-gray-200 border border-white/20 cursor-pointer">
+              Hủy
+            </button>
+          </div>
+        </div>
+
+        <!-- Publish File + QR & System Settings -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Publish / Upload File -->
+          <div class="bg-[#07090f]/85 border border-white/10 p-4 space-y-3">
+            <h3 class="font-chakra text-sm sm:text-base font-bold uppercase tracking-wider text-[#00f0ff]">
+              Đăng / Tải File Cấu Hình iOS
+            </h3>
+
+            <div id="adminDropZone" onclick="document.getElementById('adminFileInput').click()" class="border border-dashed border-[#00f0ff]/45 bg-[#00f0ff]/5 hover:bg-[#00f0ff]/10 p-3.5 text-center cursor-pointer transition">
+              <div class="text-xs sm:text-sm font-bold text-[#00f0ff]">Nhấp hoặc kéo thả file vào đây</div>
+              <div class="text-[11px] text-[#98a2b8] mt-0.5">Hỗ trợ .txt, .cfg, .json...</div>
+              <input id="adminFileInput" type="file" multiple class="hidden" onchange="handleAdminFileUpload(event)" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="adminNewFileName" class="block text-xs text-[#98a2b8] font-semibold">Tên file xuất bản</label>
+              <input id="adminNewFileName" type="text" placeholder="Ví dụ: DPI_VIP_iPhone16ProMax.txt" class="w-full bg-[#05060a] border border-white/15 focus:border-[#00f0ff] px-3 py-2 text-sm text-white outline-none" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="adminNewFileTier" class="block text-xs text-[#98a2b8] font-semibold">Mục áp dụng</label>
+              <select id="adminNewFileTier" class="w-full bg-[#05060a] border border-white/15 focus:border-[#00f0ff] px-3 py-2 text-sm text-white outline-none">
+                <option value="FREE" selected>FREE (Hiện công khai tại Kho File Free iOS)</option>
+                <option value="50K">Gói 50K (iOS)</option>
+                <option value="100K">Gói 100K (iOS)</option>
+                <option value="200K">Gói 200K (iOS)</option>
+                <option value="300K">Gói 300K (iOS)</option>
+                <option value="400K">Gói 400K (iOS)</option>
+                <option value="500K">Gói 500K (iOS)</option>
+                <option value="1M">Gói 1M (iOS)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="adminNewFileContent" class="block text-xs text-[#98a2b8] font-semibold">Nội dung độ nhạy (0–200), nút bắn (%) &amp; kéo tâm iOS</label>
+              <textarea id="adminNewFileContent" rows="3" placeholder="Nhập thông số độ nhạy 0–200, kích thước nút bắn (%) và kỹ thuật kéo tâm iOS..." class="w-full bg-[#05060a] border border-white/15 focus:border-[#00f0ff] px-3 py-2 text-sm text-white outline-none"></textarea>
+            </div>
+
+            <button type="button" onclick="publishAdminFile()" class="clip-btn w-full font-chakra text-xs sm:text-sm font-bold uppercase py-2.5 bg-gradient-to-r from-[#00f0ff] to-[#38bdf8] text-[#051318] cursor-pointer">
+              + Đăng File Lên Hệ Thống
+            </button>
+          </div>
+
+          <!-- QR Image, Shop Phone & Password Settings -->
+          <div class="bg-[#07090f]/85 border border-white/10 p-4 space-y-3">
+            <h3 class="font-chakra text-sm sm:text-base font-bold uppercase tracking-wider text-[#ffb800]">
+              Cài Đặt Mã QR, SĐT Shop &amp; Mật Khẩu Admin
+            </h3>
+
+            <div class="space-y-1">
+              <label for="adminShopPhoneInput" class="block text-xs text-[#98a2b8] font-semibold">Số điện thoại / Zalo nhận bill CK</label>
+              <input id="adminShopPhoneInput" type="text" class="w-full bg-[#05060a] border border-white/15 focus:border-[#00f0ff] px-3 py-2 text-sm text-white outline-none" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="adminQrUploadInput" class="block text-xs text-[#98a2b8] font-semibold">Đổi ảnh mã QR ngân hàng</label>
+              <input id="adminQrUploadInput" type="file" accept="image/*" onchange="handleAdminQrUpload(event)" class="w-full bg-[#05060a] border border-white/15 px-3 py-1.5 text-xs text-[#98a2b8] outline-none" />
+            </div>
+
+            <div class="bg-[#05060b] border border-white/10 p-3 flex flex-col items-center justify-center gap-1.5">
+              <img id="adminQrPreviewImg" src="" alt="Mã QR Ngân Hàng" class="w-36 h-36 object-contain rounded bg-white p-1" />
+              <span class="text-[11px] text-[#98a2b8]">Ảnh mã QR hiện tại trong hộp thoại đặt gói</span>
+            </div>
+
+            <div class="space-y-1">
+              <label for="adminNewPasswordInput" class="block text-xs text-[#98a2b8] font-semibold">Mật khẩu Admin mới (để trống nếu giữ nguyên)</label>
+              <input id="adminNewPasswordInput" type="password" placeholder="Nhập mật khẩu mới nếu muốn đổi" class="w-full bg-[#05060a] border border-white/15 focus:border-[#00f0ff] px-3 py-2 text-sm text-white outline-none" />
+            </div>
+
+            <button type="button" onclick="saveAdminSettings()" class="clip-btn font-chakra text-xs font-bold uppercase px-4 py-2.5 bg-[#00f0ff] text-[#051318] cursor-pointer">
+              Lưu Cài Đặt
+            </button>
+          </div>
+        </div>
+
+        <!-- Managed Files List (Initialized empty [] by default) -->
+        <div class="bg-[#07090f]/85 border border-white/10 p-4 space-y-3">
+          <h3 class="font-chakra text-sm sm:text-base font-bold uppercase tracking-wider text-white">
+            Danh Sách File Quản Trị (<span id="adminManagedListCount">0</span>)
+          </h3>
+          <div id="adminManagedFilesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ĐỘ NHẠY RIÊNG CHO 1 DÒNG MÁY iOS -->
+    <section id="sensi-rieng" class="cyber-card-cyan p-6 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <div class="font-orbitron text-xs font-bold tracking-widest uppercase text-[#00f0ff]">
+            Single-Device iOS Sensi Engine
+          </div>
+          <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold uppercase text-white mt-0.5">
+            Độ Nhạy Riêng Cho 1 Dòng Máy iOS
+          </h2>
+          <p class="text-xs sm:text-sm text-[#98a2b8] mt-1">
+            Tính toán 6 chỉ số độ nhạy thang 0–200, kích thước nút bắn (%) và hướng dẫn kéo tâm cho đúng 1 dòng máy iPhone hoặc iPad hợp lệ.
+          </p>
+        </div>
+
+        <button
+          id="changeSingleDeviceBtn"
+          type="button"
+          onclick="changeSingleDevice()"
+          class="hidden clip-btn font-chakra text-xs font-bold uppercase tracking-wider px-3.5 py-2 bg-white/10 hover:bg-white/15 text-[#00f0ff] border border-[#00f0ff]/45 cursor-pointer"
+        >
+          Đổi dòng máy khác
+        </button>
+      </div>
+
+      <!-- Trạng thái ban đầu: chỉ hiển thị 1 khối nút chọn đơn giản -->
+      <div id="singleDeviceInitialBlock">
+        <button
+          id="openSingleDeviceInputBtn"
+          type="button"
+          onclick="openSingleDeviceInput()"
+          class="w-full clip-btn flex items-center justify-between gap-3 px-4 py-4 bg-[#07090f]/90 hover:bg-[#0c1320] border border-[#00f0ff]/45 text-left cursor-pointer group"
+        >
+          <span class="font-chakra text-sm sm:text-base font-bold text-white group-hover:text-[#00f0ff] transition">
+            Chỉnh độ nhạy riêng cho 1 dòng máy iOS — Nhấp để nhập tên dòng máy
+          </span>
+          <span class="clip-badge font-orbitron text-[11px] font-extrabold uppercase px-3 py-1.5 bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white shrink-0">
+            Mở Ô Nhập
+          </span>
+        </button>
+      </div>
+
+      <!-- Khối nhập tên dòng máy khi nhấp vào -->
+      <div id="singleDeviceInputBlock" class="hidden space-y-2.5">
+        <form onsubmit="handleSingleDeviceSubmit(event)" class="space-y-2.5">
+          <label for="singleDeviceInput" class="block font-chakra text-xs font-bold uppercase tracking-wider text-[#00f0ff]">
+            Tên dòng máy iPhone hoặc iPad đã ra mắt
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="singleDeviceInput"
+              type="text"
+              placeholder="nhập tên dòng máy "
+              autocomplete="off"
+              class="flex-1 bg-[#06070c] border border-white/20 focus:border-[#00f0ff] px-4 py-2.5 text-sm font-medium text-white outline-none transition"
+            />
+            <button
+              type="submit"
+              class="clip-btn font-chakra text-sm font-bold uppercase tracking-wider px-5 py-2.5 bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white cursor-pointer shrink-0"
+            >
+              Xác Nhận
+            </button>
+          </div>
+          <p class="text-xs text-[#98a2b8]">
+            Bắt buộc bắt đầu bằng <span class="text-white font-semibold">iPhone</span> hoặc <span class="text-white font-semibold">iPad</span> và ghi đúng tên dòng máy đã ra mắt (ví dụ: <span class="text-[#00f0ff]">iPhone 15 Pro Max</span>, <span class="text-[#00f0ff]">iPad Pro M4</span>).
+          </p>
+          <p id="singleDeviceErrorMsg" class="hidden text-xs sm:text-sm font-semibold text-[#ff4d63] pt-0.5"></p>
+        </form>
+      </div>
+
+      <!-- Kết quả độ nhạy cho đúng 1 dòng máy iOS hợp lệ -->
+      <div id="singleDeviceResultBlock" class="hidden space-y-5 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#07090f]/90 border border-[#00f0ff]/35 px-4 py-3">
+          <div>
+            <span class="text-[11px] font-orbitron font-bold uppercase tracking-wider text-[#98a2b8]">
+              Đang áp dụng cho 1 máy iOS
+            </span>
+            <div id="singleDeviceNameHeading" class="font-orbitron text-lg sm:text-xl font-black text-white mt-0.5">
+              —
+            </div>
+          </div>
+          <span id="singleDeviceTierBadge" class="clip-badge font-chakra text-xs font-bold uppercase px-3 py-1 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/45">
+            iOS Profile
+          </span>
+        </div>
+
+        <div id="singleDeviceSensiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <div class="bg-[#07090f]/90 border border-[#ff6a00]/40 p-4 space-y-1.5">
+          <div class="font-chakra text-xs font-bold uppercase tracking-wider text-[#ffb800]">
+            Ghi Chú Kéo Tâm Trên iOS
+          </div>
+          <p id="singleDevicePullNote" class="text-sm text-[#e2e8f0] leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            onclick="copySingleDeviceConfig()"
+            class="clip-btn font-chakra text-sm font-bold uppercase tracking-wider px-5 py-2.5 bg-gradient-to-r from-[#00f0ff] to-[#38bdf8] text-[#051318] cursor-pointer"
+          >
+            Sao Chép Nhanh Thông Số
+          </button>
+          <span id="singleDeviceCopyFeedback" class="text-xs text-[#98a2b8]">
+            Chỉ hiển thị cấu hình cho đúng 1 dòng máy đã xác thực
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KHO 3 FILE FREE iOS (.TXT) -->
+    <section id="file-free" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-orbitron text-xs font-bold tracking-widest uppercase text-[#00f0ff]">
+            Kho Hồ Sơ Miễn Phí Cho iPhone &amp; iPad
+          </div>
+          <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold uppercase text-white mt-0.5">
+            3 File Free iOS (.txt)
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#98a2b8] max-w-md">
+          Tải trực tiếp file <code class="text-[#00f0ff]">.txt</code> hoặc xem nhanh độ nhạy (0–200), kích thước nút bắn (%) và kỹ thuật kéo tâm iOS.
+        </p>
+      </div>
+
+      <div id="freeFilesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. BẢNG GIÁ 7 GÓI (50K – 1M) -->
+    <section id="bang-gia" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-orbitron text-xs font-bold tracking-widest uppercase text-[#ff1e38]">
+            Bảng Giá Công Thức &amp; Hồ Sơ iOS
+          </div>
+          <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold uppercase text-white mt-0.5">
+            7 Gói Cấu Hình iOS (50K – 1M)
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#98a2b8] max-w-xl">
+          Bấm chọn gói để mở hộp thoại đặt gói (nhập dòng máy iOS, quét mã QR, gửi bill qua SĐT <span class="text-[#ffb800] font-bold">0972701320</span>). Khi bật Admin, bấm gói sẽ mở <span class="text-[#00f0ff] font-bold">Admin Fast-Test</span>.
+        </p>
+      </div>
+
+      <div id="pricingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- HƯỚNG DẪN 3 BƯỚC -->
+    <section id="huong-dan" class="space-y-5">
+      <div>
+        <div class="font-orbitron text-xs font-bold tracking-widest uppercase text-[#ffb800]">
+          Quy Trình Nhận File &amp; Hỗ Trợ Nhanh
+        </div>
+        <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold uppercase text-white mt-0.5">
+          Hướng Dẫn 3 Bước
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="cyber-card p-5 space-y-2">
+          <div class="font-orbitron text-xs font-extrabold tracking-widest text-[#ff1e38]">BƯỚC 01</div>
+          <h3 class="font-chakra text-lg font-bold text-white">bước 1 : chọn mục</h3>
+          <p class="text-sm text-[#98a2b8] leading-relaxed">
+            Chọn file Free iOS hoặc chọn 1 trong 7 gói (50K–1M) phù hợp dòng máy iPhone/iPad và lối bắn của bạn.
+          </p>
+        </article>
+
+        <article class="cyber-card p-5 space-y-2">
+          <div class="font-orbitron text-xs font-extrabold tracking-widest text-[#ff6a00]">BƯỚC 02</div>
+          <h3 class="font-chakra text-lg font-bold text-white">bước 2 : chuyển khoản theo mã qr</h3>
+          <p class="text-sm text-[#98a2b8] leading-relaxed">
+            Quét mã QR ngân hàng trong hộp thoại đặt gói và chuyển khoản đúng số tiền của gói đã chọn.
+          </p>
+        </article>
+
+        <article class="cyber-card p-5 space-y-2">
+          <div class="font-orbitron text-xs font-extrabold tracking-widest text-[#ffb800]">BƯỚC 03</div>
+          <h3 class="font-chakra text-lg font-bold text-white">
+            bước 3 : gửi bill ck qua số điện thoại <span class="guide-shop-phone text-[#ffb800] font-orbitron">0972701320</span>
+          </h3>
+          <p class="text-sm text-[#98a2b8] leading-relaxed">
+            Gửi ảnh bill chuyển khoản kèm tên dòng máy iOS qua SĐT/Zalo <span id="guidePhoneValue" class="text-[#00f0ff] font-bold">0972701320</span> để nhận file cấu hình nhanh nhất.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#07080d] py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#98a2b8]">
+      <div>
+        <span class="font-orbitron font-bold text-white">DPI CONFIG VN</span> — Độ nhạy Free Fire (0–200), nút bắn (%) &amp; kéo tâm iOS
+      </div>
+      <div class="font-chakra font-bold text-[#ff6a00]">
+        Make by: Thanh Hải K14 Dpi Config • SĐT/Zalo: <span id="footerPhoneValue" class="text-[#ffb800]">0972701320</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: ADMIN LOGIN -->
+  <div id="adminLoginModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'adminLoginModal')">
+    <div class="cyber-card-cyan w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <h3 class="font-orbitron text-base font-extrabold uppercase text-[#00f0ff]">Đăng Nhập Admin</h3>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="adminPasswordInput" class="block text-xs font-semibold text-[#98a2b8]">Mật khẩu quản trị</label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Nhập mật khẩu..."
+            class="w-full bg-[#06070c] border border-white/20 focus:border-[#00f0ff] px-3.5 py-2.5 text-sm text-white outline-none"
+          />
+          <div id="adminLoginError" class="text-xs font-semibold text-[#ff4d63] min-h-[18px]"></div>
+        </div>
+
+        <div class="flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('adminLoginModal')" class="clip-btn font-chakra text-xs font-bold uppercase px-4 py-2 bg-white/10 text-gray-200 border border-white/15 cursor-pointer">
+            Hủy
+          </button>
+          <button type="submit" class="clip-btn font-chakra text-xs font-bold uppercase px-5 py-2 bg-gradient-to-r from-[#00f0ff] to-[#38bdf8] text-[#051318] cursor-pointer">
+            Đăng Nhập
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ORDER MODAL (CUSTOMER FLOW) -->
+  <div id="orderModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'orderModal')">
+    <div class="cyber-card w-full max-w-lg p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <h3 class="font-orbitron text-base font-extrabold uppercase text-white">Đặt Gói Cấu Hình iOS</h3>
+        <button type="button" onclick="closeModal('orderModal')" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="orderSelectedPackageBanner" class="bg-[#ff6a00]/15 border border-[#ff6a00]/45 px-3.5 py-2.5 font-chakra text-sm font-bold text-[#ffb800]"></div>
+
+      <div class="space-y-3">
+        <div class="space-y-1">
+          <label for="orderDeviceInput" class="block text-xs font-semibold text-[#98a2b8]">Dòng máy iOS của bạn</label>
+          <input
+            id="orderDeviceInput"
+            type="text"
+            oninput="refreshOrderZaloLink()"
+            placeholder="Ví dụ: iPhone 15 Pro Max / iPhone 16 / iPad Pro..."
+            class="w-full bg-[#06070c] border border-white/20 focus:border-[#ff6a00] px-3.5 py-2 text-sm text-white outline-none"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label for="orderZaloPhoneInput" class="block text-xs font-semibold text-[#98a2b8]">Số điện thoại Zalo của bạn để gửi bill</label>
+          <input
+            id="orderZaloPhoneInput"
+            type="text"
+            oninput="refreshOrderZaloLink()"
+            placeholder="Ví dụ: 0912345678"
+            class="w-full bg-[#06070c] border border-white/20 focus:border-[#ff6a00] px-3.5 py-2 text-sm text-white outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="bg-[#080a10] border border-white/15 p-4 space-y-3">
+        <div class="flex flex-col items-center gap-1.5">
+          <img id="orderQrImg" src="" alt="Mã QR Chuyển Khoản" class="w-40 h-40 object-contain rounded bg-white p-1.5" />
+          <span class="text-[11px] text-[#98a2b8]">Quét mã QR chuyển khoản đúng gói đã chọn</span>
+        </div>
+
+        <div class="border-t border-white/10 pt-3 flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <div class="text-[11px] text-[#98a2b8]">SĐT shop nhận bill CK:</div>
+            <div id="orderShopPhoneText" class="font-orbitron text-lg font-black text-[#ffb800]">0972701320</div>
+          </div>
+          <button type="button" onclick="copyShopPhone()" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-2 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/45 cursor-pointer">
+            Copy SĐT 0972701320
+          </button>
+        </div>
+
+        <div id="orderBillPreviewBox" class="bg-[#050609] border border-dashed border-[#00f0ff]/35 p-2.5 text-xs text-[#cbd5e1] leading-relaxed"></div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="copyOrderBillMessage()" class="clip-btn font-chakra text-xs font-bold uppercase px-3.5 py-2 bg-white/10 text-white border border-white/20 cursor-pointer">
+            Sao Chép Nội Dung Bill
+          </button>
+          <a id="orderZaloDirectLink" href="https://zalo.me/0972701320" target="_blank" rel="noopener noreferrer" class="clip-btn font-chakra text-xs font-bold uppercase px-4 py-2 bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white">
+            Nhắn Tin / Gửi Bill Zalo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: VIEW FILE DETAILS -->
+  <div id="viewFileModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'viewFileModal')">
+    <div class="cyber-card-cyan w-full max-w-xl p-6 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <h3 id="viewFileTitle" class="font-orbitron text-sm sm:text-base font-extrabold text-[#00f0ff] break-all">CHI TIẾT FILE iOS</h3>
+        <button type="button" onclick="closeModal('viewFileModal')" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="viewFileMeta" class="text-xs text-[#98a2b8]"></div>
+      <pre id="viewFileContent" class="bg-[#05060a] border border-white/15 p-3.5 text-xs text-[#b8f3ff] whitespace-pre-wrap break-words max-h-72 overflow-y-auto font-mono"></pre>
+      <div class="flex flex-wrap justify-end gap-2 pt-1">
+        <button id="viewFileCopyBtn" type="button" class="clip-btn font-chakra text-xs font-bold uppercase px-3.5 py-2 bg-white/10 text-white border border-white/20 cursor-pointer">
+          Sao Chép Nội Dung
+        </button>
+        <button id="viewFileDownloadBtn" type="button" class="clip-btn font-chakra text-xs font-bold uppercase px-4 py-2 bg-[#00f0ff] text-[#051318] cursor-pointer">
+          Tải .TXT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADMIN FAST-TEST -->
+  <div id="fastTestModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'fastTestModal')">
+    <div class="cyber-card-cyan w-full max-w-2xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <h3 class="font-orbitron text-sm sm:text-base font-extrabold uppercase text-[#00f0ff]">
+          ADMIN FAST-TEST — TEST ĐỘ NHẠY &amp; FILE GÓI iOS
+        </h3>
+        <button type="button" onclick="closeModal('fastTestModal')" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="fastTestPackageTitle" class="font-orbitron text-sm sm:text-base font-black text-[#ffb800]"></div>
+        <div class="flex items-center gap-2">
+          <label for="fastTestTierSelector" class="text-xs text-[#98a2b8]">Đổi gói test:</label>
+          <select id="fastTestTierSelector" onchange="switchFastTestTier(this.value)" class="bg-[#06070c] border border-white/20 px-3 py-1.5 text-xs font-bold text-white outline-none">
+            <option value="50K">50K</option>
+            <option value="100K">100K</option>
+            <option value="200K">200K</option>
+            <option value="300K">300K</option>
+            <option value="400K">400K</option>
+            <option value="500K">500K</option>
+            <option value="1M">1M</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="fastTestBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+    const DEFAULT_ADMIN_PASS = "DpiConfigThanhHaik14Vn";
+    const DEFAULT_SHOP_PHONE = "0972701320";
+    const DEFAULT_WEBSITE_URL = "https://dpiconfigvn-thanhhaik14.vercel.app";
+
+    /**
+     * Danh sách đầy đủ các dòng iPhone & iPad đã ra mắt (dạng chuẩn hóa chữ thường, gộp khoảng trắng)
+     * để kiểm tra nghiêm ngặt cho khu vực Độ Nhạy Riêng Cho 1 Dòng Máy iOS.
+     */
+    const RELEASED_IOS_MODELS = [
+      // iPhone series (cũ, SE, mini, Plus, Air, Pro, Pro Max, 16e, 17, 17e, 17 Air, 17 Pro, 17 Pro Max)
+      "iphone 5",
+      "iphone 5c",
+      "iphone 5s",
+      "iphone 6",
+      "iphone 6 plus",
+      "iphone 6s",
+      "iphone 6s plus",
+      "iphone se",
+      "iphone 7",
+      "iphone 7 plus",
+      "iphone 8",
+      "iphone 8 plus",
+      "iphone x",
+      "iphone xr",
+      "iphone xs",
+      "iphone xs max",
+      "iphone 11",
+      "iphone 11 pro",
+      "iphone 11 pro max",
+      "iphone se 2",
+      "iphone se 3",
+      "iphone 12 mini",
+      "iphone 12",
+      "iphone 12 pro",
+      "iphone 12 pro max",
+      "iphone 13 mini",
+      "iphone 13",
+      "iphone 13 pro",
+      "iphone 13 pro max",
+      "iphone 14",
+      "iphone 14 plus",
+      "iphone 14 pro",
+      "iphone 14 pro max",
+      "iphone 15",
+      "iphone 15 plus",
+      "iphone 15 pro",
+      "iphone 15 pro max",
+      "iphone 16",
+      "iphone 16 plus",
+      "iphone 16e",
+      "iphone 16 pro",
+      "iphone 16 pro max",
+      "iphone 17",
+      "iphone 17e",
+      "iphone 17 air",
+      "iphone 17 pro",
+      "iphone 17 pro max",
+      // iPad series (iPad Gen, iPad mini, iPad Air, iPad Pro)
+      "ipad gen 1",
+      "ipad gen 2",
+      "ipad gen 3",
+      "ipad gen 4",
+      "ipad gen 5",
+      "ipad gen 6",
+      "ipad gen 7",
+      "ipad gen 8",
+      "ipad gen 9",
+      "ipad gen 10",
+      "ipad gen 11",
+      "ipad mini",
+      "ipad mini 2",
+      "ipad mini 3",
+      "ipad mini 4",
+      "ipad mini 5",
+      "ipad mini 6",
+      "ipad mini 7",
+      "ipad air",
+      "ipad air 2",
+      "ipad air 3",
+      "ipad air 4",
+      "ipad air 5",
+      "ipad air m2",
+      "ipad air m3",
+      "ipad pro 9.7",
+      "ipad pro 10.5",
+      "ipad pro 11",
+      "ipad pro 12.9",
+      "ipad pro m1",
+      "ipad pro m2",
+      "ipad pro m4"
+    ];
+
+    function createDefaultQrSvg() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+        <rect width="220" height="220" rx="12" fill="#ffffff"/>
+        <rect x="14" y="14" width="54" height="54" fill="none" stroke="#11131d" stroke-width="8"/>
+        <rect x="28" y="28" width="26" height="26" fill="#ff1e38"/>
+        <rect x="152" y="14" width="54" height="54" fill="none" stroke="#11131d" stroke-width="8"/>
+        <rect x="166" y="28" width="26" height="26" fill="#ff1e38"/>
+        <rect x="14" y="152" width="54" height="54" fill="none" stroke="#11131d" stroke-width="8"/>
+        <rect x="28" y="166" width="26" height="26" fill="#ff1e38"/>
+        <rect x="86" y="22" width="12" height="12" fill="#11131d"/>
+        <rect x="108" y="34" width="14" height="14" fill="#ff6a00"/>
+        <rect x="86" y="54" width="16" height="10" fill="#11131d"/>
+        <rect x="24" y="88" width="14" height="14" fill="#11131d"/>
+        <rect x="52" y="102" width="12" height="16" fill="#ff1e38"/>
+        <rect x="78" y="82" width="64" height="54" rx="6" fill="#0c0d12"/>
+        <text x="110" y="105" text-anchor="middle" fill="#ffb800" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">DPI CONFIG VN</text>
+        <text x="110" y="122" text-anchor="middle" fill="#00f0ff" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">0972701320</text>
+        <rect x="154" y="90" width="14" height="14" fill="#11131d"/>
+        <rect x="180" y="108" width="16" height="14" fill="#ff6a00"/>
+        <rect x="88" y="154" width="14" height="14" fill="#11131d"/>
+        <rect x="116" y="168" width="16" height="14" fill="#ff1e38"/>
+        <rect x="148" y="156" width="18" height="18" fill="#11131d"/>
+        <rect x="176" y="178" width="22" height="22" fill="#11131d"/>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_FREE_FILES = [
+      {
+        id: "free-ios-01",
+        title: "DPI iOS Cơ Bản (0–200)",
+        badge: "FREE • iOS SENSITIVITY",
+        desc: "Cân bằng độ nhạy 0–200 và kích thước nút bắn (%) cho iPhone/iPad, dễ kiểm soát tâm khi leo rank.",
+        name: "Free_01_iOS_DPI_CoBan_FF.txt",
+        tier: "FREE",
+        size: "1.3 KB",
+        content: `====================================================
+DPI CONFIG VN - FREE 01 (iOS CƠ BẢN)
+Make by: Thanh Hải K14 Dpi Config
+SĐT/Zalo hỗ trợ: 0972701320
+====================================================
+
+[1] ĐỘ NHẠY FREE FIRE (THANG 0 - 200)
+- Nhìn xung quanh: 184
+- Điểm đỏ: 178
+- Ống ngắm 2x: 170
+- Ống ngắm 4x: 162
+- AWM: 102
+- Nhìn qua ống ngắm: 158
+
+[2] KÍCH THƯỚC NÚT BẮN iOS
+- Nút bắn: 46%
+
+[3] HƯỚNG DẪN KÉO TÂM TRÊN iOS
+- Vuốt thẳng lên từ mép dưới nút bắn với lực đều, giữ nhịp dứt khoát.
+- Với súng bắn nhanh, nhấp thả nhẹ đầu ngón tay để tâm không văng quá đầu.`
+      },
+      {
+        id: "free-ios-02",
+        title: "Kéo Tâm Nhẹ iPhone / iPad",
+        badge: "FREE • PULL-UP iOS",
+        desc: "Tối ưu độ nhạy tầm gần & nút bắn (%) cho các pha vuốt tâm nhẹ, gọn tay trên màn hình iOS.",
+        name: "Free_02_iOS_KeoTam_Nhe_FF.txt",
+        tier: "FREE",
+        size: "1.4 KB",
+        content: `====================================================
+DPI CONFIG VN - FREE 02 (KÉO TÂM NHẸ iOS)
+Make by: Thanh Hải K14 Dpi Config
+SĐT/Zalo hỗ trợ: 0972701320
+====================================================
+
+[1] ĐỘ NHẠY FREE FIRE (THANG 0 - 200)
+- Nhìn xung quanh: 192
+- Điểm đỏ: 186
+- Ống ngắm 2x: 179
+- Ống ngắm 4x: 172
+- AWM: 112
+- Nhìn qua ống ngắm: 168
+
+[2] KÍCH THƯỚC NÚT BẮN iOS
+- Nút bắn: 42%
+
+[3] HƯỚNG DẪN KÉO TÂM TRÊN iOS
+- Đặt tâm ngang ngực đối thủ trước khi kéo lên theo đường cong chữ J nhẹ.
+- Lau sạch mồ hôi đầu ngón tay và mặt kính trước mỗi ván đấu.`
+      },
+      {
+        id: "free-ios-03",
+        title: "Độ Nhạy Mượt Combat iOS",
+        badge: "FREE • COMBAT iOS",
+        desc: "Hỗ trợ xoay camera nhanh, đảo súng mượt và giữ độ bám tâm ổn định trong giao tranh tầm gần–trung.",
+        name: "Free_03_iOS_Combat_Muot_FF.txt",
+        tier: "FREE",
+        size: "1.4 KB",
+        content: `====================================================
+DPI CONFIG VN - FREE 03 (COMBAT MƯỢT iOS)
+Make by: Thanh Hải K14 Dpi Config
+SĐT/Zalo hỗ trợ: 0972701320
+====================================================
+
+[1] ĐỘ NHẠY FREE FIRE (THANG 0 - 200)
+- Nhìn xung quanh: 196
+- Điểm đỏ: 190
+- Ống ngắm 2x: 184
+- Ống ngắm 4x: 176
+- AWM: 120
+- Nhìn qua ống ngắm: 174
+
+[2] KÍCH THƯỚC NÚT BẮN iOS
+- Nút bắn: 39%
+
+[3] HƯỚNG DẪN KÉO TÂM TRÊN iOS
+- Kết hợp xoay góc nhanh bằng ngón cái và kéo tâm gọn trong 1 nhịp vuốt.
+- Trên iPad hoặc màn hình lớn, chia nhỏ biên độ kéo để hạn chế lố tâm.`
+      }
+    ];
+
+    const PRICING_PACKAGES = [
+      {
+        tier: "50K",
+        badge: "Khởi Đầu • 50K",
+        name: "Gói iOS 50K",
+        price: "50K",
+        popular: false,
+        vip: false,
+        perks: [
+          "Bộ độ nhạy 0–200 cơ bản cho iOS",
+          "Gợi ý kích thước nút bắn (%)",
+          "Mẹo kéo tâm iOS cơ bản"
+        ]
+      },
+      {
+        tier: "100K",
+        badge: "Cơ Bản+ • 100K",
+        name: "Gói iOS 100K",
+        price: "100K",
+        popular: false,
+        vip: false,
+        perks: [
+          "Độ nhạy 0–200 tinh chỉnh theo dòng iOS",
+          "Nút bắn (%) tối ưu tầm gần & tầm trung",
+          "Hướng dẫn lực kéo tâm gọn tay"
+        ]
+      },
+      {
+        tier: "200K",
+        badge: "Leo Rank • 200K",
+        name: "Gói iOS 200K",
+        price: "200K",
+        popular: false,
+        vip: false,
+        perks: [
+          "Độ nhạy 0–200 ổn định cho bắn rank",
+          "Nút bắn (%) cân bằng shotgun & SMG",
+          "Kỹ thuật vuốt tâm giảm văng đầu"
+        ]
+      },
+      {
+        tier: "300K",
+        badge: "Phổ Biến Nhất • 300K",
+        name: "Gói iOS 300K Pro",
+        price: "300K",
+        popular: true,
+        vip: false,
+        perks: [
+          "Độ nhạy 0–200 tối ưu kéo tâm & sấy",
+          "Nút bắn (%) chuẩn phản xạ nhanh trên iOS",
+          "Hỗ trợ tinh chỉnh theo dòng máy iOS"
+        ]
+      },
+      {
+        tier: "400K",
+        badge: "Nâng Cao • 400K",
+        name: "Gói iOS 400K",
+        price: "400K",
+        popular: false,
+        vip: false,
+        perks: [
+          "Độ nhạy 0–200 chuyên sâu từng mức ngắm",
+          "Nút bắn (%) tối ưu đảo súng & kéo nhanh",
+          "Hướng dẫn nhịp kéo tâm cho từng cự ly"
+        ]
+      },
+      {
+        tier: "500K",
+        badge: "VIP iOS • 500K",
+        name: "Gói iOS 500K VIP",
+        price: "500K",
+        popular: false,
+        vip: false,
+        perks: [
+          "Combo độ nhạy 0–200 cho solo & đấu giải",
+          "Nút bắn (%) tinh chỉnh độ ăn tay cao",
+          "Hỗ trợ cá nhân hóa theo máy iOS"
+        ]
+      },
+      {
+        tier: "1M",
+        badge: "God Mode • 1M",
+        name: "Gói iOS 1M Độc Quyền",
+        price: "1M",
+        popular: false,
+        vip: true,
+        perks: [
+          "Bộ độ nhạy 0–200 & nút bắn (%) độc quyền",
+          "Công thức kéo tâm iOS tối đa hóa độ mượt",
+          "Hỗ trợ riêng trực tiếp qua SĐT/Zalo"
+        ]
+      }
+    ];
+
+    // App State
+    let isAdminLoggedIn = false;
+    let currentAdminPass = DEFAULT_ADMIN_PASS;
+    let currentShopPhone = DEFAULT_SHOP_PHONE;
+    let currentQrDataUrl = createDefaultQrSvg();
+    let currentWebsiteUrl = DEFAULT_WEBSITE_URL;
+
+    // Free files + admin-managed files (initialized empty [] by default)
+    let freeFiles = [];
+    let adminManagedFiles = [];
+    let selectedAdminFileIds = new Set();
+
+    let activeOrderPackage = null;
+    let activeSingleDeviceConfig = null;
+    let activeFastTestTier = "50K";
+    let pendingDeleteCallback = null;
+
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function sanitizeFileId(rawId, idx) {
+      const cleaned = String(rawId || "").replace(/[^a-zA-Z0-9_-]/g, "");
+      return cleaned || `cfg-ios-${idx}-${Date.now()}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clampNum(n, min, max) {
+      return Math.max(min, Math.min(max, Math.round(n)));
+    }
+
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = message;
+      box.classList.add("show");
+      clearTimeout(window.__dpiToastTimer);
+      window.__dpiToastTimer = setTimeout(() => {
+        box.classList.remove("show");
+      }, 2800);
+    }
+
+    function normalizeWebsiteAddress(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return DEFAULT_WEBSITE_URL;
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
+    }
+
+    function handleWebsiteAddressInput() {
+      const inp = document.getElementById("websiteAddressInput");
+      if (!inp) return;
+      currentWebsiteUrl = normalizeWebsiteAddress(inp.value);
+      const liveText = document.getElementById("websiteLiveUrlText");
+      if (liveText) liveText.textContent = currentWebsiteUrl;
+      const statusBadge = document.getElementById("websiteUrlStatusBadge");
+      if (statusBadge) statusBadge.textContent = "Đã cập nhật địa chỉ trang web";
+      safeStorageSet("dpivn_ios_website_url", currentWebsiteUrl);
+    }
+
+    function applyDefaultWebsiteAddress() {
+      currentWebsiteUrl = DEFAULT_WEBSITE_URL;
+      safeStorageSet("dpivn_ios_website_url", currentWebsiteUrl);
+      const inp = document.getElementById("websiteAddressInput");
+      if (inp) inp.value = currentWebsiteUrl;
+      const liveText = document.getElementById("websiteLiveUrlText");
+      if (liveText) liveText.textContent = currentWebsiteUrl;
+      const statusBadge = document.getElementById("websiteUrlStatusBadge");
+      if (statusBadge) statusBadge.textContent = "Đang dùng địa chỉ mặc định";
+      showToast(`Đã đặt địa chỉ: ${currentWebsiteUrl}`);
+    }
+
+    function copyWebsiteAddress() {
+      const inp = document.getElementById("websiteAddressInput");
+      if (inp) {
+        currentWebsiteUrl = normalizeWebsiteAddress(inp.value);
+        inp.value = currentWebsiteUrl;
+      }
+      const liveText = document.getElementById("websiteLiveUrlText");
+      if (liveText) liveText.textContent = currentWebsiteUrl;
+      safeStorageSet("dpivn_ios_website_url", currentWebsiteUrl);
+      copyTextToClipboard(currentWebsiteUrl, `Đã copy địa chỉ web: ${currentWebsiteUrl}`);
+    }
+
+    function loadInitialState() {
+      const savedPass = safeStorageGet("dpivn_ios_admin_pass");
+      if (savedPass && savedPass.trim()) {
+        currentAdminPass = savedPass;
+      }
+
+      const savedPhone = safeStorageGet("dpivn_ios_shop_phone");
+      if (savedPhone && savedPhone.trim()) {
+        currentShopPhone = savedPhone.trim();
+      }
+
+      const savedQr = safeStorageGet("dpivn_ios_qr_img");
+      if (savedQr && savedQr.trim()) {
+        currentQrDataUrl = savedQr;
+      }
+
+      const savedUrl = safeStorageGet("dpivn_ios_website_url");
+      if (savedUrl && savedUrl.trim()) {
+        currentWebsiteUrl = normalizeWebsiteAddress(savedUrl);
+      }
+
+      const savedFree = safeStorageGet("dpivn_ios_free_files");
+      if (savedFree) {
+        try {
+          const parsed = JSON.parse(savedFree);
+          if (Array.isArray(parsed) && parsed.length) {
+            freeFiles = parsed.slice(0, 3).map((f, i) => ({
+              id: sanitizeFileId(f.id, i + 1),
+              title: f.title || `File Free iOS ${i + 1}`,
+              badge: f.badge || "FREE • iOS SENSITIVITY",
+              desc: f.desc || "Cấu hình độ nhạy 0–200 và nút bắn (%) miễn phí cho iOS.",
+              name: f.name || `Free_0${i + 1}_iOS_FF.txt`,
+              tier: "FREE",
+              size: f.size || "1.3 KB",
+              content: typeof f.content === "string" ? f.content : ""
+            }));
+          }
+        } catch (err) {
+          freeFiles = [];
+        }
+      }
+      if (!freeFiles.length) {
+        freeFiles = DEFAULT_FREE_FILES.map(f => ({ ...f }));
+      }
+
+      // Danh sách file quản trị khởi tạo rỗng [] mặc định
+      adminManagedFiles = [];
+      const savedManaged = safeStorageGet("dpivn_ios_admin_files");
+      if (savedManaged) {
+        try {
+          const parsedManaged = JSON.parse(savedManaged);
+          if (Array.isArray(parsedManaged)) {
+            adminManagedFiles = parsedManaged.map((f, i) => ({
+              id: sanitizeFileId(f.id, i + 100),
+              title: f.title || f.name || `File iOS ${i + 1}`,
+              desc: f.desc || `File cấu hình iOS (${f.tier || "FREE"})`,
+              name: f.name || `iOS_File_${i + 1}.txt`,
+              tier: f.tier || "FREE",
+              size: f.size || "1.5 KB",
+              content: typeof f.content === "string" ? f.content : ""
+            }));
+          }
+        } catch (err) {
+          adminManagedFiles = [];
+        }
+      }
+    }
+
+    function persistFreeFiles() {
+      safeStorageSet("dpivn_ios_free_files", JSON.stringify(freeFiles));
+    }
+
+    function persistAdminFiles() {
+      safeStorageSet("dpivn_ios_admin_files", JSON.stringify(adminManagedFiles));
+    }
+
+    function syncWebsiteAddressBar() {
+      const inp = document.getElementById("websiteAddressInput");
+      if (inp && document.activeElement !== inp) {
+        inp.value = currentWebsiteUrl;
+      }
+      const liveText = document.getElementById("websiteLiveUrlText");
+      if (liveText) liveText.textContent = currentWebsiteUrl;
+    }
+
+    function getCleanShopDigits() {
+      const digits = String(currentShopPhone || "").replace(/\D/g, "");
+      return digits || "0972701320";
+    }
+
+    function syncShopPhoneAndQr() {
+      document.getElementById("heroPhoneDisplay").textContent = currentShopPhone;
+      document.getElementById("guidePhoneValue").textContent = currentShopPhone;
+      document.getElementById("footerPhoneValue").textContent = currentShopPhone;
+      document.getElementById("orderShopPhoneText").textContent = currentShopPhone;
+
+      document.querySelectorAll(".guide-shop-phone").forEach(el => {
+        el.textContent = currentShopPhone;
+      });
+
+      const phoneInput = document.getElementById("adminShopPhoneInput");
+      if (phoneInput && document.activeElement !== phoneInput) {
+        phoneInput.value = currentShopPhone;
+      }
+
+      const adminQrImg = document.getElementById("adminQrPreviewImg");
+      const orderQrImg = document.getElementById("orderQrImg");
+      if (adminQrImg) adminQrImg.src = currentQrDataUrl;
+      if (orderQrImg) orderQrImg.src = currentQrDataUrl;
+
+      refreshOrderZaloLink();
+    }
+
+    function copyShopPhone() {
+      copyTextToClipboard(currentShopPhone, `Đã sao chép SĐT ${currentShopPhone}`);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const onDone = () => showToast(successMsg || "Đã sao chép vào bộ nhớ tạm.");
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (typeof onDone === "function") onDone();
+      } catch (err) {
+        showToast("Không thể sao chép tự động.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 2. ĐỘ NHẠY RIÊNG CHO 1 DÒNG MÁY iOS (KIỂM TRA NGHIÊM NGẶT)
+    // =========================================================================
+    function openSingleDeviceInput() {
+      document.getElementById("singleDeviceInitialBlock").classList.add("hidden");
+      document.getElementById("singleDeviceInputBlock").classList.remove("hidden");
+      clearSingleDeviceError();
+      setTimeout(() => {
+        const inp = document.getElementById("singleDeviceInput");
+        if (inp) inp.focus();
+      }, 30);
+    }
+
+    function clearSingleDeviceError() {
+      const errEl = document.getElementById("singleDeviceErrorMsg");
+      if (errEl) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    }
+
+    function showSingleDeviceError(message) {
+      activeSingleDeviceConfig = null;
+      const resultBlock = document.getElementById("singleDeviceResultBlock");
+      const changeBtn = document.getElementById("changeSingleDeviceBtn");
+      if (resultBlock) resultBlock.classList.add("hidden");
+      if (changeBtn) changeBtn.classList.add("hidden");
+
+      const errEl = document.getElementById("singleDeviceErrorMsg");
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function changeSingleDevice() {
+      activeSingleDeviceConfig = null;
+      document.getElementById("singleDeviceResultBlock").classList.add("hidden");
+      document.getElementById("changeSingleDeviceBtn").classList.add("hidden");
+      document.getElementById("singleDeviceInitialBlock").classList.add("hidden");
+      document.getElementById("singleDeviceInputBlock").classList.remove("hidden");
+      clearSingleDeviceError();
+
+      const inp = document.getElementById("singleDeviceInput");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+    }
+
+    function formatCanonicalDeviceName(normalizedKey) {
+      return normalizedKey
+        .split(" ")
+        .map(token => {
+          if (token === "iphone") return "iPhone";
+          if (token === "ipad") return "iPad";
+          if (token === "se") return "SE";
+          if (token === "pro") return "Pro";
+          if (token === "max") return "Max";
+          if (token === "mini") return "mini";
+          if (token === "plus") return "Plus";
+          if (token === "air") return "Air";
+          if (token === "gen") return "Gen";
+          if (/^m\d+$/i.test(token)) return token.toUpperCase();
+          return token.charAt(0).toUpperCase() + token.slice(1);
+        })
+        .join(" ");
+    }
+
+    function computeSingleDeviceSensi(normalizedKey) {
+      const canonicalName = formatCanonicalDeviceName(normalizedKey);
+      const isIpad = normalizedKey.startsWith("ipad ");
+      const isProMotion =
+        /\b(13 pro|14 pro|15 pro|16 pro|17 pro)\b/.test(normalizedKey) ||
+        /\bipad pro\b/.test(normalizedKey);
+      const isMiniCompact = /\b(mini|se|5|6|7|8|x|xs)\b/.test(normalizedKey) && !isIpad;
+
+      let baseGeneral = 190;
+      let fireButtonPct = 43;
+      let profileLabel = "iOS Chuẩn 60Hz";
+      let pullNote =
+        `Vuốt thẳng lên từ mép dưới nút bắn với lực đều trên ${canonicalName}, giữ cổ tay thả lỏng để đầu đạn bám ổn định.`;
+
+      if (isIpad) {
+        baseGeneral = isProMotion ? 176 : 182;
+        fireButtonPct = 36;
+        profileLabel = isProMotion ? "iPadOS ProMotion 120Hz" : "iPadOS Màn Hình Lớn";
+        pullNote =
+          `Trên ${canonicalName}, quãng đường vuốt màn hình lớn hơn iPhone: kéo tâm ngắn và dứt khoát từ vùng nút bắn 36%, tránh kéo quá dài gây lố đầu.`;
+      } else if (isProMotion) {
+        baseGeneral = 186;
+        fireButtonPct = 40;
+        profileLabel = "iPhone ProMotion 120Hz";
+        pullNote =
+          `Màn hình 120Hz của ${canonicalName} phản hồi vuốt rất nhanh: vuốt dứt khoát ở nhịp đầu rồi giữ lực ổn định để kiểm soát tâm.`;
+      } else if (isMiniCompact) {
+        baseGeneral = 195;
+        fireButtonPct = 46;
+        profileLabel = "iPhone Nhỏ Gọn 60Hz";
+        pullNote =
+          `Với khung màn hình gọn của ${canonicalName}, dùng nút bắn 46% và vuốt mượt theo đường thẳng hoặc chữ J nhẹ để tăng độ bám đầu.`;
+      } else {
+        baseGeneral = 191;
+        fireButtonPct = 43;
+        profileLabel = "iPhone 60Hz Tiêu Chuẩn";
+        pullNote =
+          `Trên ${canonicalName}, giữ lực vuốt đều tay từ nút bắn 43% và vuốt dứt khoát khi đối thủ di chuyển ngang.`;
+      }
+
+      const general = clampNum(baseGeneral, 0, 200);
+      const redDot = clampNum(general - 6, 0, 200);
+      const scope2x = clampNum(general - 13, 0, 200);
+      const scope4x = clampNum(general - 21, 0, 200);
+      const awm = clampNum(general - 74, 0, 200);
+      const freeLook = clampNum(general - 16, 0, 200);
+
+      return {
+        deviceName: canonicalName,
+        profileLabel,
+        general,
+        redDot,
+        scope2x,
+        scope4x,
+        awm,
+        freeLook,
+        fireButtonPct,
+        pullNote
+      };
+    }
+
+    function handleSingleDeviceSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("singleDeviceInput");
+      const rawValue = (inputEl ? inputEl.value : "").trim();
+      const normalized = rawValue.toLowerCase().replace(/\s+/g, " ");
+
+      if (!normalized) {
+        showSingleDeviceError("Vui lòng nhập tên dòng máy bắt đầu bằng iPhone hoặc iPad.");
+        return;
+      }
+
+      if (!normalized.startsWith("iphone ") && !normalized.startsWith("ipad ")) {
+        showSingleDeviceError("Tên dòng máy phải bắt đầu bằng iPhone hoặc iPad (ví dụ: iPhone 15 Pro Max hoặc iPad Pro M4).");
+        return;
+      }
+
+      if (!RELEASED_IOS_MODELS.includes(normalized)) {
+        showSingleDeviceError(
+          `Không tìm thấy "${rawValue}" trong danh sách dòng iPhone / iPad đã ra mắt. Vui lòng kiểm tra lại tên dòng máy.`
+        );
+        return;
+      }
+
+      clearSingleDeviceError();
+      const cfg = computeSingleDeviceSensi(normalized);
+      activeSingleDeviceConfig = cfg;
+      renderSingleDeviceResult(cfg);
+    }
+
+    function renderSingleDeviceResult(cfg) {
+      document.getElementById("singleDeviceNameHeading").textContent = cfg.deviceName;
+      document.getElementById("singleDeviceTierBadge").textContent = cfg.profileLabel;
+      document.getElementById("singleDevicePullNote").textContent = cfg.pullNote;
+
+      const items = [
+        { label: "Nhìn xung quanh", value: `${cfg.general}`, pct: (cfg.general / 200) * 100, cyan: false },
+        { label: "Điểm đỏ", value: `${cfg.redDot}`, pct: (cfg.redDot / 200) * 100, cyan: false },
+        { label: "Ống ngắm 2x", value: `${cfg.scope2x}`, pct: (cfg.scope2x / 200) * 100, cyan: false },
+        { label: "Ống ngắm 4x", value: `${cfg.scope4x}`, pct: (cfg.scope4x / 200) * 100, cyan: false },
+        { label: "AWM", value: `${cfg.awm}`, pct: (cfg.awm / 200) * 100, cyan: false },
+        { label: "Nhìn qua ống ngắm", value: `${cfg.freeLook}`, pct: (cfg.freeLook / 200) * 100, cyan: false },
+        { label: "Kích thước nút bắn", value: `${cfg.fireButtonPct}%`, pct: cfg.fireButtonPct, cyan: true }
+      ];
+
+      const grid = document.getElementById("singleDeviceSensiGrid");
+      grid.innerHTML = items.map(it => `
+        <div class="bg-[#07090f]/95 border ${it.cyan ? "border-[#00f0ff]/55" : "border-white/10"} p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold ${it.cyan ? "text-[#00f0ff]" : "text-[#cbd5e1]"}">${escapeHtml(it.label)}</span>
+            <span class="font-orbitron text-base font-black ${it.cyan ? "text-[#00f0ff]" : "text-[#ffb800]"}">${escapeHtml(it.value)}</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill ${it.cyan ? "meter-fill-cyan" : ""}" style="width: ${clampNum(it.pct, 5, 100)}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("singleDeviceResultBlock").classList.remove("hidden");
+      document.getElementById("changeSingleDeviceBtn").classList.remove("hidden");
+    }
+
+    function copySingleDeviceConfig() {
+      if (!activeSingleDeviceConfig) {
+        showToast("Chưa có thông số dòng máy hợp lệ để sao chép.");
+        return;
+      }
+      const c = activeSingleDeviceConfig;
+      const text =
+`DPI CONFIG VN - ĐỘ NHẠY 1 DÒNG MÁY iOS (${c.deviceName})
+Make by: Thanh Hải K14 Dpi Config | SĐT/Zalo: ${currentShopPhone}
+- Nhìn xung quanh: ${c.general}
+- Điểm đỏ: ${c.redDot}
+- Ống ngắm 2x: ${c.scope2x}
+- Ống ngắm 4x: ${c.scope4x}
+- AWM: ${c.awm}
+- Nhìn qua ống ngắm: ${c.freeLook}
+- Kích thước nút bắn: ${c.fireButtonPct}%
+- Kéo tâm iOS: ${c.pullNote}`;
+
+      copyTextToClipboard(text, `Đã sao chép thông số cho ${c.deviceName}`);
+    }
+
+    // =========================================================================
+    // 3. KHO 3 FILE FREE iOS (.TXT)
+    // =========================================================================
+    function renderFreeFiles() {
+      const container = document.getElementById("freeFilesGrid");
+      if (!container) return;
+
+      const publicFree = freeFiles.slice(0, 3);
+      container.innerHTML = publicFree.map(file => `
+        <article class="cyber-card-cyan p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="clip-badge inline-block font-orbitron text-[10px] font-extrabold uppercase px-2.5 py-1 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40">
+                ${escapeHtml(file.badge || "FREE • iOS SENSITIVITY")}
+              </span>
+              <span class="text-[11px] font-mono text-[#98a2b8]">${escapeHtml(file.size || "1.3 KB")}</span>
+            </div>
+
+            <h3 class="font-chakra text-lg font-bold text-white">${escapeHtml(file.title)}</h3>
+            <div class="font-mono text-xs text-[#ffb800] break-all">${escapeHtml(file.name)}</div>
+            <p class="text-xs sm:text-sm text-[#98a2b8] leading-relaxed">${escapeHtml(file.desc)}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openFileDetailById('${escapeHtml(file.id)}')" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-2 bg-white/10 hover:bg-white/15 text-white border border-white/15 cursor-pointer">
+              Xem Nhanh
+            </button>
+            <button type="button" onclick="copyFileById('${escapeHtml(file.id)}')" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-2 bg-[#00f0ff]/15 hover:bg-[#00f0ff]/25 text-[#00f0ff] border border-[#00f0ff]/45 cursor-pointer">
+              Copy
+            </button>
+            <button type="button" onclick="downloadFileById('${escapeHtml(file.id)}')" class="clip-btn font-chakra text-xs font-bold uppercase px-3.5 py-2 bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white cursor-pointer">
+              Tải .TXT
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function findFileById(id) {
+      return freeFiles.find(f => f.id === id) || adminManagedFiles.find(f => f.id === id) || null;
+    }
+
+    function openFileDetailById(id) {
+      const file = findFileById(id);
+      if (!file) return;
+      document.getElementById("viewFileTitle").textContent = file.name;
+      document.getElementById("viewFileMeta").textContent = `Mục: ${file.tier} • Dung lượng: ${file.size || "1.3 KB"} • Make by: Thanh Hải K14 Dpi Config`;
+      document.getElementById("viewFileContent").textContent = file.content || "";
+      document.getElementById("viewFileCopyBtn").onclick = () => copyFileById(file.id);
+      document.getElementById("viewFileDownloadBtn").onclick = () => downloadFileById(file.id);
+      openModal("viewFileModal");
+    }
+
+    function copyFileById(id) {
+      const file = findFileById(id);
+      if (!file) return;
+      copyTextToClipboard(file.content || "", `Đã sao chép nội dung ${file.name}`);
+    }
+
+    function downloadFileById(id) {
+      const file = findFileById(id);
+      if (!file) return;
+      const outName = file.name && file.name.trim()
+        ? (/\.[a-zA-Z0-9]+$/.test(file.name.trim()) ? file.name.trim() : `${file.name.trim()}.txt`)
+        : "DPI_CONFIG_VN_iOS.txt";
+      const blob = new Blob([file.content || ""], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = outName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Đang tải ${outName}`);
+    }
+
+    // =========================================================================
+    // 4. BẢNG GIÁ 7 GÓI (50K – 1M) & HỘP THOẠI ĐẶT GÓI
+    // =========================================================================
+    function renderPricingPackages() {
+      const container = document.getElementById("pricingGrid");
+      if (!container) return;
+
+      container.innerHTML = PRICING_PACKAGES.map(pkg => {
+        let cardClass = "cyber-card";
+        let badgeStyle = "bg-[#ff1e38]/20 text-[#ff6b7c] border border-[#ff1e38]/45";
+        let priceColor = "text-[#ff1e38]";
+        let btnStyle = "bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white";
+
+        if (pkg.popular) {
+          cardClass = "cyber-card-popular";
+          badgeStyle = "bg-[#ff6a00]/20 text-[#ff9f4d] border border-[#ff6a00]/55";
+          priceColor = "text-[#ff6a00]";
+        } else if (pkg.vip) {
+          cardClass = "cyber-card-gold";
+          badgeStyle = "bg-[#ffb800]/20 text-[#ffb800] border border-[#ffb800]/60";
+          priceColor = "text-[#ffb800]";
+          btnStyle = "bg-gradient-to-r from-[#ff6a00] to-[#ffb800] text-[#09090d]";
+        }
+
+        const btnLabel = isAdminLoggedIn
+          ? `Fast-Test Gói ${pkg.price}`
+          : `Chọn Gói ${pkg.price}`;
+
+        return `
+          <article class="${cardClass} p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="clip-badge inline-block font-orbitron text-[10px] font-extrabold uppercase px-2.5 py-1 ${badgeStyle}">
+                ${escapeHtml(pkg.badge)}
+              </span>
+              <h3 class="font-chakra text-lg font-bold text-white">${escapeHtml(pkg.name)}</h3>
+              <div class="font-orbitron text-2xl font-black ${priceColor}">${escapeHtml(pkg.price)}</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[#cbd5e1]">
+                ${pkg.perks.map(p => `<li class="flex items-start gap-1.5"><span class="text-[#ff6a00] font-bold">▸</span><span>${escapeHtml(p)}</span></li>`).join("")}
+              </ul>
+            </div>
+
+            <button type="button" onclick="handlePackageSelect('${escapeHtml(pkg.tier)}')" class="clip-btn w-full font-chakra text-xs sm:text-sm font-bold uppercase tracking-wider py-2.5 ${btnStyle} cursor-pointer">
+              ${escapeHtml(btnLabel)}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function handlePackageSelect(tierKey) {
+      if (isAdminLoggedIn) {
+        openFastTestModal(tierKey);
+        return;
+      }
+      const pkg = PRICING_PACKAGES.find(p => p.tier === tierKey) || PRICING_PACKAGES[0];
+      openOrderModal(pkg);
+    }
+
+    function openOrderModal(pkg) {
+      activeOrderPackage = pkg;
+      document.getElementById("orderSelectedPackageBanner").textContent =
+        `Đang chọn: ${pkg.name} (${pkg.price}) — Make by: Thanh Hải K14 Dpi Config`;
+      refreshOrderZaloLink();
+      openModal("orderModal");
+    }
+
+    function buildOrderBillText() {
+      const pkgText = activeOrderPackage
+        ? `${activeOrderPackage.name} (${activeOrderPackage.price})`
+        : "Gói iOS DPI Config VN";
+      const dev = (document.getElementById("orderDeviceInput").value || "").trim() || "Chưa điền dòng máy iOS";
+      const zalo = (document.getElementById("orderZaloPhoneInput").value || "").trim() || "Chưa điền SĐT Zalo";
+      return `DPI CONFIG VN - Đặt ${pkgText} | Máy iOS: ${dev} | SĐT Zalo: ${zalo} | Gửi bill CK qua SĐT ${currentShopPhone}.`;
+    }
+
+    function refreshOrderZaloLink() {
+      const msg = buildOrderBillText();
+      const preview = document.getElementById("orderBillPreviewBox");
+      if (preview) {
+        preview.textContent = `Nội dung gửi bill: "${msg}"`;
+      }
+      const cleanDigits = getCleanShopDigits();
+      const zaloLink = document.getElementById("orderZaloDirectLink");
+      if (zaloLink) {
+        zaloLink.href = `https://zalo.me/${cleanDigits}`;
+        zaloLink.target = "_blank";
+        zaloLink.rel = "noopener noreferrer";
+      }
+    }
+
+    function copyOrderBillMessage() {
+      copyTextToClipboard(buildOrderBillText(), "Đã sao chép nội dung bill");
+    }
+
+    // =========================================================================
+    // 5. CỔNG ADMIN & ADMIN FAST-TEST
+    // =========================================================================
+    function openAdminModal() {
+      if (isAdminLoggedIn) {
+        const dash = document.getElementById("adminDashboardSection");
+        if (dash) dash.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminLoginError").textContent = "";
+      openModal("adminLoginModal");
+      setTimeout(() => {
+        const inp = document.getElementById("adminPasswordInput");
+        if (inp) inp.focus();
+      }, 40);
+    }
+
+    function handleAdminLoginSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("adminPasswordInput");
+      const errEl = document.getElementById("adminLoginError");
+      const entered = (inputEl.value || "").trim();
+
+      if (!entered) {
+        errEl.textContent = "Vui lòng nhập mật khẩu Admin.";
+        return;
+      }
+
+      if (entered === currentAdminPass) {
+        isAdminLoggedIn = true;
+        errEl.textContent = "";
+        closeModal("adminLoginModal");
+        applyAdminVisibility();
+        showToast("Đã bật chế độ Admin & Fast-Test iOS.");
+      } else {
+        errEl.textContent = "Mật khẩu không chính xác.";
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      selectedAdminFileIds.clear();
+      cancelAdminConfirm();
+      applyAdminVisibility();
+      showToast("Đã thoát chế độ Admin.");
+    }
+
+    function applyAdminVisibility() {
+      const badge = document.getElementById("adminActiveBadge");
+      const adminBtn = document.getElementById("openAdminBtn");
+      const logoutBtn = document.getElementById("logoutAdminBtn");
+      const dash = document.getElementById("adminDashboardSection");
+
+      if (isAdminLoggedIn) {
+        badge.classList.remove("hidden");
+        adminBtn.textContent = "QUẢN TRỊ ADMIN";
+        adminBtn.className = "clip-btn font-chakra text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-2 bg-gradient-to-r from-[#ff1e38] to-[#ff6a00] text-white shadow-[0_0_16px_rgba(255,30,56,0.45)] cursor-pointer";
+        logoutBtn.classList.remove("hidden");
+        dash.classList.remove("hidden");
+        renderAdminFilesTable();
+      } else {
+        badge.classList.add("hidden");
+        adminBtn.textContent = "ADMIN";
+        adminBtn.className = "clip-btn font-chakra text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-2 bg-[#161926] text-white border border-[#ff1e38]/60 cursor-pointer";
+        logoutBtn.classList.add("hidden");
+        dash.classList.add("hidden");
+      }
+
+      renderPricingPackages();
+    }
+
+    function renderAdminFilesTable() {
+      const container = document.getElementById("adminManagedFilesContainer");
+      const totalEl = document.getElementById("adminTotalFilesCount");
+      const listCountEl = document.getElementById("adminManagedListCount");
+      const selectedEl = document.getElementById("adminSelectedCount");
+      const selectAllCb = document.getElementById("selectAllFilesCheckbox");
+
+      const validIds = new Set(adminManagedFiles.map(f => f.id));
+      Array.from(selectedAdminFileIds).forEach(id => {
+        if (!validIds.has(id)) selectedAdminFileIds.delete(id);
+      });
+
+      totalEl.textContent = String(adminManagedFiles.length);
+      listCountEl.textContent = String(adminManagedFiles.length);
+      selectedEl.textContent = String(selectedAdminFileIds.size);
+      selectAllCb.checked = adminManagedFiles.length > 0 && selectedAdminFileIds.size === adminManagedFiles.length;
+
+      if (!adminManagedFiles.length) {
+        container.innerHTML = `<div class="text-xs sm:text-sm text-[#98a2b8] col-span-full">Danh sách file quản trị đang trống ([]). Bạn có thể tải file hoặc đăng file mới ở bên trên.</div>`;
+        return;
+      }
+
+      container.innerHTML = adminManagedFiles.map(file => {
+        const isChecked = selectedAdminFileIds.has(file.id);
+        return `
+          <div data-file-id="${escapeHtml(file.id)}" class="bg-[#0b0e18] border ${isChecked ? "border-[#00f0ff]" : "border-white/10"} p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white cursor-pointer break-all">
+                <input type="checkbox" data-file-id="${escapeHtml(file.id)}" class="admin-file-checkbox w-4 h-4 accent-[#00f0ff] cursor-pointer" ${isChecked ? "checked" : ""} />
+                <span>${escapeHtml(file.name)}</span>
+              </label>
+              <span class="clip-badge font-orbitron text-[10px] font-bold px-2 py-0.5 bg-[#ffb800]/15 text-[#ffb800] border border-[#ffb800]/40 shrink-0">
+                ${escapeHtml(file.tier)}
+              </span>
+            </div>
+
+            <div class="text-[11px] text-[#98a2b8]">Kích thước: ${escapeHtml(file.size || "1.5 KB")}</div>
+
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <button type="button" data-file-id="${escapeHtml(file.id)}" class="admin-view-btn clip-btn font-chakra text-[11px] font-bold uppercase px-2.5 py-1 bg-white/10 text-white border border-white/15 cursor-pointer">
+                Xem
+              </button>
+              <button type="button" data-file-id="${escapeHtml(file.id)}" class="admin-dl-btn clip-btn font-chakra text-[11px] font-bold uppercase px-2.5 py-1 bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40 cursor-pointer">
+                Tải
+              </button>
+              <button type="button" data-file-id="${escapeHtml(file.id)}" class="admin-del-btn clip-btn font-chakra text-[11px] font-bold uppercase px-2.5 py-1 bg-[#ff1e38]/20 text-[#ff7b8b] border border-[#ff1e38]/50 cursor-pointer">
+                Xóa
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initAdminEventDelegation() {
+      const container = document.getElementById("adminManagedFilesContainer");
+      if (!container) return;
+
+      container.addEventListener("change", event => {
+        const cb = event.target.closest(".admin-file-checkbox");
+        if (!cb) return;
+        const fid = cb.getAttribute("data-file-id");
+        if (!fid) return;
+        if (cb.checked) {
+          selectedAdminFileIds.add(fid);
+        } else {
+          selectedAdminFileIds.delete(fid);
+        }
+        renderAdminFilesTable();
+      });
+
+      container.addEventListener("click", event => {
+        const delBtn = event.target.closest(".admin-del-btn");
+        if (delBtn) {
+          const fid = delBtn.getAttribute("data-file-id");
+          if (fid) promptDeleteSingleAdminFile(fid);
+          return;
+        }
+
+        const viewBtn = event.target.closest(".admin-view-btn");
+        if (viewBtn) {
+          const fid = viewBtn.getAttribute("data-file-id");
+          if (fid) openFileDetailById(fid);
+          return;
+        }
+
+        const dlBtn = event.target.closest(".admin-dl-btn");
+        if (dlBtn) {
+          const fid = dlBtn.getAttribute("data-file-id");
+          if (fid) downloadFileById(fid);
+        }
+      });
+    }
+
+    function selectAllFiles() {
+      selectedAdminFileIds = new Set(adminManagedFiles.map(f => f.id));
+      renderAdminFilesTable();
+      showToast(`Đã chọn tất cả ${adminManagedFiles.length} file.`);
+    }
+
+    function deselectAllFiles() {
+      selectedAdminFileIds.clear();
+      renderAdminFilesTable();
+      showToast("Đã bỏ chọn tất cả file.");
+    }
+
+    function toggleSelectAllFiles(checked) {
+      if (checked) {
+        selectAllFiles();
+      } else {
+        deselectAllFiles();
+      }
+    }
+
+    function promptDeleteSingleAdminFile(fileId) {
+      const target = adminManagedFiles.find(f => f.id === fileId);
+      if (!target) return;
+
+      pendingDeleteCallback = () => {
+        adminManagedFiles = adminManagedFiles.filter(f => f.id !== fileId);
+        selectedAdminFileIds.delete(fileId);
+        persistAdminFiles();
+        renderAdminFilesTable();
+        showToast(`Đã xóa file ${target.name}`);
+      };
+
+      openAdminConfirmBar(`Xác nhận xóa file "${target.name}"?`);
+    }
+
+    function requestDeleteSelectedFiles() {
+      if (!selectedAdminFileIds.size) {
+        showToast("Hãy chọn ít nhất 1 file để xóa.");
+        return;
+      }
+      const count = selectedAdminFileIds.size;
+
+      pendingDeleteCallback = () => {
+        adminManagedFiles = adminManagedFiles.filter(f => !selectedAdminFileIds.has(f.id));
+        selectedAdminFileIds.clear();
+        persistAdminFiles();
+        renderAdminFilesTable();
+        showToast(`Đã xóa ${count} file đã chọn.`);
+      };
+
+      openAdminConfirmBar(`Xác nhận xóa ${count} file đã chọn?`);
+    }
+
+    function openAdminConfirmBar(message) {
+      const bar = document.getElementById("adminConfirmBar");
+      const textEl = document.getElementById("adminConfirmText");
+      const yesBtn = document.getElementById("adminConfirmYesBtn");
+      textEl.textContent = message;
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+
+      yesBtn.onclick = () => {
+        const fn = pendingDeleteCallback;
+        cancelAdminConfirm();
+        if (typeof fn === "function") fn();
+      };
+    }
+
+    function cancelAdminConfirm() {
+      pendingDeleteCallback = null;
+      const bar = document.getElementById("adminConfirmBar");
+      if (bar) {
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+      }
+    }
+
+    function publishAdminFile() {
+      const nameInput = document.getElementById("adminNewFileName");
+      const tierSelect = document.getElementById("adminNewFileTier");
+      const contentInput = document.getElementById("adminNewFileContent");
+
+      const rawName = (nameInput.value || "").trim();
+      const tier = tierSelect.value || "FREE";
+      const content = (contentInput.value || "").trim() ||
+        `[DPI CONFIG VN - iOS - ${tier}]\nMake by: Thanh Hải K14 Dpi Config\nSĐT/Zalo: ${currentShopPhone}\nĐộ nhạy 0–200, kích thước nút bắn (%) & kéo tâm iOS.`;
+
+      const fileName = rawName
+        ? (/\.[a-zA-Z0-9]+$/.test(rawName) ? rawName : `${rawName}.txt`)
+        : `DpiConfigVn_iOS_${tier}_${Date.now().toString().slice(-4)}.txt`;
+
+      const sizeStr = `${Math.max(0.2, new Blob([content]).size / 1024).toFixed(1)} KB`;
+      const newEntry = {
+        id: sanitizeFileId(`adm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, adminManagedFiles.length + 1),
+        title: fileName.replace(/\.[a-zA-Z0-9]+$/, "").replaceAll("_", " "),
+        badge: tier === "FREE" ? "FREE • iOS SENSITIVITY" : `GÓI ${tier} • iOS`,
+        desc: `File cấu hình iOS (${tier}) — Make by: Thanh Hải K14 Dpi Config`,
+        name: fileName,
+        tier,
+        size: sizeStr,
+        content
+      };
+
+      adminManagedFiles.unshift(newEntry);
+      persistAdminFiles();
+
+      if (tier === "FREE") {
+        freeFiles.unshift(newEntry);
+        freeFiles = freeFiles.slice(0, 3);
+        persistFreeFiles();
+        renderFreeFiles();
+      }
+
+      renderAdminFilesTable();
+      nameInput.value = "";
+      contentInput.value = "";
+      showToast(`Đã đăng file "${fileName}" vào mục ${tier}.`);
+    }
+
+    function handleAdminFileUpload(event) {
+      const files = Array.from((event && event.target && event.target.files) || []);
+      if (!files.length) return;
+
+      const tier = document.getElementById("adminNewFileTier").value || "FREE";
+
+      files.forEach((file, idx) => {
+        const sizeStr = `${Math.max(0.1, file.size / 1024).toFixed(1)} KB`;
+        const id = sanitizeFileId(`up-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 5)}`, idx + 1);
+
+        const commitEntry = textContent => {
+          const entry = {
+            id,
+            title: file.name.replace(/\.[a-zA-Z0-9]+$/, "").replaceAll("_", " "),
+            badge: tier === "FREE" ? "FREE • iOS SENSITIVITY" : `GÓI ${tier} • iOS`,
+            desc: `File cấu hình iOS (${tier}) tải lên bởi Admin.`,
+            name: file.name,
+            tier,
+            size: sizeStr,
+            content: textContent
+          };
+          adminManagedFiles.unshift(entry);
+          persistAdminFiles();
+          if (tier === "FREE") {
+            freeFiles.unshift(entry);
+            freeFiles = freeFiles.slice(0, 3);
+            persistFreeFiles();
+            renderFreeFiles();
+          }
+          renderAdminFilesTable();
+        };
+
+        if (file.size <= 512 * 1024) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            commitEntry(typeof reader.result === "string" ? reader.result.slice(0, 10000) : `[File iOS: ${file.name}]`);
+          };
+          reader.readAsText(file);
+        } else {
+          commitEntry(`[File iOS đã tải lên: ${file.name} (${sizeStr}) - Mục: ${tier}]`);
+        }
+      });
+
+      if (event && event.target) event.target.value = "";
+      showToast(`Đã tải ${files.length} file lên mục ${tier}.`);
+    }
+
+    function handleAdminQrUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          currentQrDataUrl = reader.result;
+          safeStorageSet("dpivn_ios_qr_img", currentQrDataUrl);
+          syncShopPhoneAndQr();
+          showToast("Đã cập nhật mã QR ngân hàng.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminSettings() {
+      const phoneVal = (document.getElementById("adminShopPhoneInput").value || "").trim();
+      const passVal = (document.getElementById("adminNewPasswordInput").value || "").trim();
+
+      if (phoneVal) {
+        currentShopPhone = phoneVal;
+        safeStorageSet("dpivn_ios_shop_phone", currentShopPhone);
+        syncShopPhoneAndQr();
+      }
+
+      if (passVal) {
+        currentAdminPass = passVal;
+        safeStorageSet("dpivn_ios_admin_pass", currentAdminPass);
+        document.getElementById("adminNewPasswordInput").value = "";
+        showToast("Đã lưu cài đặt SĐT shop & mật khẩu Admin mới.");
+      } else {
+        showToast("Đã lưu cài đặt SĐT shop & mã QR.");
+      }
+    }
+
+    // Admin Fast-Test Modal
+    function openFastTestModal(tierKey) {
+      if (!isAdminLoggedIn) {
+        openAdminModal();
+        return;
+      }
+      activeFastTestTier = tierKey || "50K";
+      const sel = document.getElementById("fastTestTierSelector");
+      if (sel) sel.value = activeFastTestTier;
+      renderFastTestModalBody();
+      openModal("fastTestModal");
+    }
+
+    function switchFastTestTier(tierKey) {
+      activeFastTestTier = tierKey;
+      renderFastTestModalBody();
+    }
+
+    function renderFastTestModalBody() {
+      const pkg = PRICING_PACKAGES.find(p => p.tier === activeFastTestTier) || PRICING_PACKAGES[0];
+      document.getElementById("fastTestPackageTitle").textContent = `${pkg.name} (${pkg.price}) — Fast-Test iOS`;
+
+      const matching = adminManagedFiles.filter(f => f.tier === activeFastTestTier);
+      const bodyEl = document.getElementById("fastTestBody");
+
+      if (!matching.length) {
+        bodyEl.innerHTML = `
+          <div class="bg-[#07090f] border border-[#ff6a00]/45 p-4 space-y-3">
+            <div class="font-chakra text-sm font-bold text-[#ff9f4d]">
+              Chưa có file quản trị riêng cho gói ${escapeHtml(activeFastTestTier)}
+            </div>
+            <p class="text-xs sm:text-sm text-[#98a2b8]">
+              Bấm nút dưới đây để tạo nhanh file test độ nhạy (0–200), nút bắn (%) &amp; kéo tâm iOS cho gói ${escapeHtml(activeFastTestTier)}.
+            </p>
+            <button type="button" onclick="generateFastTestSampleFile('${escapeHtml(activeFastTestTier)}')" class="clip-btn font-chakra text-xs font-bold uppercase px-4 py-2 bg-gradient-to-r from-[#00f0ff] to-[#38bdf8] text-[#051318] cursor-pointer">
+              + Tạo File Fast-Test Cho Gói ${escapeHtml(activeFastTestTier)}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      bodyEl.innerHTML = matching.map(file => `
+        <div class="bg-[#07090f] border border-[#00f0ff]/35 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-mono text-xs sm:text-sm font-bold text-white">${escapeHtml(file.name)}</span>
+            <span class="text-xs text-[#00f0ff]">${escapeHtml(file.size || "1.5 KB")}</span>
+          </div>
+          <pre class="bg-[#040508] border border-white/10 p-3 text-xs text-[#b8f3ff] whitespace-pre-wrap break-words max-h-52 overflow-y-auto font-mono">${escapeHtml(file.content || "")}</pre>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyFileById('${escapeHtml(file.id)}')" class="clip-btn font-chakra text-xs font-bold uppercase px-3 py-1.5 bg-white/10 text-white border border-white/15 cursor-pointer">
+              Sao Chép Thông Số
+            </button>
+            <button type="button" onclick="downloadFileById('${escapeHtml(file.id)}')" class="clip-btn font-chakra text-xs font-bold uppercase px-3.5 py-1.5 bg-[#00f0ff] text-[#051318] cursor-pointer">
+              Tải File Xuống
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function generateFastTestSampleFile(tierKey) {
+      const fileName = `FastTest_iOS_${tierKey}_DpiConfigVn.txt`;
+      const content =
+`====================================================
+DPI CONFIG VN - ADMIN FAST-TEST (${tierKey})
+Make by: Thanh Hải K14 Dpi Config
+SĐT/Zalo: ${currentShopPhone}
+====================================================
+- Nhìn xung quanh: 196
+- Điểm đỏ: 190
+- Ống ngắm 2x: 184
+- Ống ngắm 4x: 176
+- AWM: 122
+- Nhìn qua ống ngắm: 175
+- Kích thước nút bắn: 40%
+- Ghi chú kéo tâm iOS: Vuốt thẳng/chữ J dứt khoát từ mép dưới nút bắn, giữ nhịp ổn định.`;
+
+      const newFile = {
+        id: sanitizeFileId(`ft-${tierKey}-${Date.now()}`, adminManagedFiles.length + 1),
+        title: `Fast-Test iOS ${tierKey}`,
+        desc: `File Fast-Test gói ${tierKey} trên iOS`,
+        name: fileName,
+        tier: tierKey,
+        size: `${Math.max(0.3, new Blob([content]).size / 1024).toFixed(1)} KB`,
+        content
+      };
+      adminManagedFiles.unshift(newFile);
+      persistAdminFiles();
+      renderAdminFilesTable();
+      renderFastTestModalBody();
+      showToast(`Đã tạo file Fast-Test cho gói ${tierKey}.`);
+    }
+
+    // =========================================================================
+    // MODAL & DRAG-DROP HELPERS
+    // =========================================================================
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove("open");
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event && event.target && event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        ["adminLoginModal", "orderModal", "viewFileModal", "fastTestModal"].forEach(closeModal);
+      }
+    });
+
+    function setupAdminDropZone() {
+      const dropZone = document.getElementById("adminDropZone");
+      if (!dropZone) return;
+      ["dragenter", "dragover"].forEach(evName => {
+        dropZone.addEventListener(evName, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add("bg-[#00f0ff]/15");
+        });
+      });
+      ["dragleave", "drop"].forEach(evName => {
+        dropZone.addEventListener(evName, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove("bg-[#00f0ff]/15");
+        });
+      });
+      dropZone.addEventListener("drop", e => {
+        const dtFiles = e.dataTransfer && e.dataTransfer.files;
+        if (dtFiles && dtFiles.length) {
+          handleAdminFileUpload({ target: { files: dtFiles, value: "" } });
+        }
+      });
+    }
+
+    // Boot application
+    loadInitialState();
+    initAdminEventDelegation();
+    setupAdminDropZone();
+    syncWebsiteAddressBar();
+    syncShopPhoneAndQr();
+    renderFreeFiles();
+    renderPricingPackages();
+    applyAdminVisibility();
+  </script>
+</body>
+</html>
